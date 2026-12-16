@@ -1,0 +1,119 @@
+:root{
+  --black:#000;
+  --navy:#0a1a30;
+  --blue:#173a66;
+  --line:#1d2b40;
+  --steel:#7b8794;
+  --fog:#c3cad3;
+  --porcelain:#eef1f4;
+  --glow:#fff4d2;          /* the warm light of the shop sign */
+  --gold:#c99a3c;
+  --sign-green:#1fa37f;    /* the green harakat on the sign */
+  --display:"Aref Ruqaa",serif;
+  --body:"Readex Pro",system-ui,sans-serif;
+  --chips-h:3.4rem;
+}
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth;scroll-padding-top:calc(var(--chips-h) + .5rem);overflow-x:clip;background:var(--black)}
+body{font-family:var(--body);font-weight:300;color:var(--porcelain);background:var(--black);line-height:1.55;overflow-x:clip;-webkit-font-smoothing:antialiased}
+img{display:block;max-width:100%}
+a{color:inherit}
+:focus-visible{outline:2px solid var(--glow);outline-offset:3px;border-radius:4px}
+
+/* ---------- top: the lit sign ---------- */
+.top{position:relative;min-height:62svh;display:grid;place-content:center;justify-items:center;text-align:center;padding:5rem 1.5rem 3rem;overflow:hidden;isolation:isolate}
+.top-bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2;filter:grayscale(1) brightness(.3)}
+.top::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,rgba(0,0,0,.2),#000 96%)}
+.sign{position:relative;font-family:var(--display);font-weight:700;font-size:clamp(4.2rem,2rem + 12vw,10rem);line-height:1.25;color:var(--glow);
+  text-shadow:1px 2px 0 var(--gold),2px 4px 0 #8a6420,0 0 10px rgba(255,214,130,.65),0 0 28px rgba(255,196,90,.45),0 0 60px rgba(255,180,70,.25)}
+.sn-m{position:absolute;inset:0;white-space:nowrap;color:var(--sign-green);text-shadow:0 0 10px rgba(31,163,127,.55)}
+.sn-b{position:relative}
+.top-sub{margin-top:.5rem;font-size:clamp(1.05rem,1rem + .5vw,1.35rem);color:var(--fog)}
+.top-note{margin-top:1rem;font-size:.8rem;color:var(--steel)}
+.motion .sign{animation:switch-on 1.6s .3s steps(1,end) both}
+.motion .sn-m{animation:fade-in .6s 1.4s both}
+@keyframes switch-on{0%{opacity:.08}12%{opacity:1}18%{opacity:.15}30%{opacity:1}36%{opacity:.35}52%,100%{opacity:1}}
+@keyframes fade-in{from{opacity:0}to{opacity:1}}
+
+/* ---------- category chips, stuck to the top ---------- */
+.chips{position:sticky;top:0;z-index:10;height:var(--chips-h);background:rgba(0,0,0,.86);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+.chips-in{display:flex;gap:.4rem;height:100%;align-items:center;overflow-x:auto;padding:0 1rem;scrollbar-width:none;overscroll-behavior-x:contain}
+.chips-in::-webkit-scrollbar{display:none}
+.chip{flex:none;text-decoration:none;font-size:.88rem;font-weight:400;color:var(--fog);padding:.42rem .9rem;border-radius:999px;border:1px solid var(--line);transition:background .25s,color .25s,border-color .25s}
+.chip:hover{border-color:var(--steel)}
+.chip.on{background:var(--porcelain);color:var(--black);border-color:var(--porcelain);font-weight:500}
+
+main{max-width:72rem;margin:0 auto;padding:0 1rem}
+
+/* ---------- index of categories ---------- */
+.index{padding:2.5rem 0 1rem}
+.group-name{font-family:var(--display);font-weight:700;font-size:clamp(1.9rem,1.5rem + 1.6vw,2.6rem);margin:1.6rem 0 .8rem;color:var(--porcelain)}
+.tiles{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,15rem),1fr));gap:.7rem}
+.tile{position:relative;display:block;aspect-ratio:16/10;border-radius:10px;overflow:hidden;text-decoration:none;isolation:isolate;background:var(--navy)}
+.tile img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2;transition:scale .6s cubic-bezier(.2,.7,.2,1)}
+.tile::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(0deg,rgba(0,0,0,.88) 8%,rgba(10,26,48,.25) 70%)}
+.tile:hover img{scale:1.06}
+.tile-txt{position:absolute;inset:auto 0 0 0;padding:.8rem 1rem;display:grid;gap:.05rem}
+.tile b{font-weight:600;font-size:1.15rem}
+.tile small{font-size:.75rem;color:var(--fog)}
+.tile .tile-n{color:var(--steel)}
+
+/* ---------- one section per category ---------- */
+.cat{padding:3rem 0 .5rem;border-top:1px solid var(--line);margin-top:2rem}
+.cat-head{display:flex;align-items:baseline;gap:.9rem;flex-wrap:wrap;margin-bottom:1.3rem}
+.cat-head h2{font-family:var(--display);font-weight:700;font-size:clamp(2rem,1.5rem + 2vw,3rem);line-height:1.2}
+.cat-sub{color:var(--steel);font-size:.85rem;letter-spacing:.03em}
+.items{list-style:none;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,21rem),1fr));gap:.7rem}
+.item{display:grid;grid-template-columns:5.5rem 1fr auto;align-items:center;gap:1rem;padding:.6rem;border-radius:10px;background:linear-gradient(180deg,#07111f,#050a12);border:1px solid #111c2c}
+.item img{width:5.5rem;height:5.5rem;object-fit:cover;border-radius:8px}
+.item h3{font-size:1.08rem;font-weight:500;line-height:1.35}
+.item-sub{font-size:.8rem;color:var(--steel)}
+.price{font-variant-numeric:tabular-nums;font-weight:600;font-size:1.1rem;color:var(--glow);padding-inline-end:.5rem;white-space:nowrap}
+
+/* items slide in as their section arrives */
+.motion .item{opacity:0;translate:0 18px;transition:opacity .5s calc(var(--k,0) * 45ms),translate .5s calc(var(--k,0) * 45ms) cubic-bezier(.2,.7,.2,1)}
+.motion .cat.in .item{opacity:1;translate:0 0}
+.motion .cat-head h2{clip-path:inset(0 0 0 100%);transition:clip-path .8s cubic-bezier(.65,0,.2,1)}
+.motion .cat.in .cat-head h2{clip-path:inset(-20% -5% -20% -5%)}
+
+/* ---------- end ---------- */
+.end{text-align:center;padding:4rem 1rem 2rem;margin-top:3rem;border-top:1px solid var(--line)}
+.end-sign{font-family:var(--display);font-weight:700;font-size:clamp(3rem,2rem + 6vw,6rem);color:var(--glow);
+  text-shadow:1px 2px 0 var(--gold),0 0 18px rgba(255,200,100,.4)}
+.to-top{display:inline-block;margin-top:1rem;text-decoration:none;color:var(--fog);border:1px solid var(--line);padding:.5rem 1.2rem;border-radius:999px}
+.credits{max-width:60rem;margin:3rem auto 0;font-size:.72rem;color:var(--steel);text-align:start}
+.credits summary{cursor:pointer}
+.credits ul{columns:2;column-gap:2rem;margin:.8rem 0 0;padding:0;list-style:none;direction:ltr;text-align:left}
+.credits li{break-inside:avoid;margin-bottom:.3rem}
+.credits a{color:var(--fog)}
+
+@media (max-width:600px){
+  .top{min-height:48svh;padding-top:3.5rem}
+  .item{grid-template-columns:4.8rem 1fr auto;gap:.8rem}
+  .item img{width:4.8rem;height:4.8rem}
+  .tiles{grid-template-columns:1fr 1fr}
+  .tile{aspect-ratio:1/1}
+  .tile b{font-size:1rem}
+  .credits ul{columns:1}
+}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+
+/* ---------- language switch ---------- */
+.lang{position:absolute;top:max(.9rem,env(safe-area-inset-top));left:50%;translate:-50% 0;z-index:20;display:flex;
+  padding:3px;border-radius:999px;background:rgba(0,0,0,.6);border:1px solid var(--line);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px)}
+.lang button{font:inherit;font-size:.85rem;font-weight:400;color:var(--fog);background:none;border:0;padding:.45rem .95rem;border-radius:999px;cursor:pointer}
+.lang button[aria-pressed=true]{background:var(--porcelain);color:var(--black);font-weight:500}
+.lang button[lang=ar]{font-family:var(--body)}
+
+/* Latin headings use the body face; the Ruqaa script is for Arabic */
+html:not([lang=ar]) .group-name,html:not([lang=ar]) .cat-head h2,html:not([lang=ar]) .end-sign{font-family:var(--body);font-weight:600;letter-spacing:-.01em}
+html:not([lang=ar]) .cat-head h2{font-size:clamp(1.7rem,1.3rem + 1.6vw,2.5rem)}
+html:not([lang=ar]) .group-name{font-size:clamp(1.5rem,1.2rem + 1.2vw,2.1rem)}
+html:not([lang=ar]) .end-sign{font-size:clamp(2.4rem,1.6rem + 4vw,4.5rem)}
+html:not([lang=ar]) .price{font-family:var(--body)}
+.top-sub small{font-size:.8rem;color:var(--steel);letter-spacing:.05em}
+
+/* English and Turkish show only their own language: no Arabic line under names */
+html:not([lang=ar]) .tile-sub,
+html:not([lang=ar]) .cat-sub,
+html:not([lang=ar]) .item-sub{display:none}
