@@ -1,0 +1,36 @@
+# Checks the dollar to Syrian pound rate every day and saves it in rate.json.
+# The menu reads rate.json and multiplies each dollar price by it.
+# To fix the rate by hand, put a number in "manual_rate" in rate.json (null = automatic).
+name: Daily dollar rate
+on:
+  schedule:
+    - cron: "0 5 * * *"   # every day at 08:00 Syria time
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Fetch today's rate
+        run: |
+          python3 - <<'PY'
+          import json, urllib.request, datetime
+          d = json.load(urllib.request.urlopen("https://open.er-api.com/v6/latest/USD", timeout=30))
+          syp = d["rates"]["SYP"]
+          if not (1 < syp < 1_000_000):
+              raise SystemExit(f"rate looks wrong: {syp}")
+          r = json.load(open("rate.json"))
+          r["usd_syp"] = round(syp, 2)
+          r["updated"] = datetime.date.today().isoformat()
+          r["source"] = "open.er-api.com"
+          json.dump(r, open("rate.json", "w"), ensure_ascii=False, indent=2)
+          print("1 USD =", r["usd_syp"], "SYP")
+          PY
+      - name: Save it
+        run: |
+          git config user.name "rate-bot"
+          git config user.email "rate-bot@users.noreply.github.com"
+          git add rate.json
+          git diff --cached --quiet || (git commit -m "Daily dollar rate" && git push)
