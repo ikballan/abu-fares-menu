@@ -23,7 +23,12 @@
   const showPrices = () => {
     const lang = document.documentElement.lang, loc = LOCALE[lang] || 'ar-SY';
     const per = rate.manual_rate || rate.usd_syp;
-    prices.forEach(p => { p.textContent = roundUp(parseFloat(p.dataset.usd) * per).toLocaleString(loc); });
+    // the old pound (before two zeros were dropped) is the new price x 100, shown small underneath
+    const OLD = { ar: 'ل.س قديمة', en: 'old SYP', tr: 'eski SYP' }[lang] || 'ل.س قديمة';
+    prices.forEach(p => {
+      const n = roundUp(parseFloat(p.dataset.usd) * per);
+      p.innerHTML = `<span class="p-new">${n.toLocaleString(loc)}</span><span class="p-old">${(n * 100).toLocaleString(loc)} ${OLD}</span>`;
+    });
     const d = new Date(rate.updated + 'T12:00:00').toLocaleDateString(loc, { day: 'numeric', month: 'short' });
     rateLine.textContent = RATE_TXT[lang](per.toLocaleString(loc, { maximumFractionDigits: 2 }), d);
   };

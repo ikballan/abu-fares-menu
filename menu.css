@@ -117,3 +117,8 @@ html:not([lang=ar]) .price{font-family:var(--body)}
 html:not([lang=ar]) .tile-sub,
 html:not([lang=ar]) .cat-sub,
 html:not([lang=ar]) .item-sub{display:none}
+
+/* new pound on top, old pound underneath */
+.price{display:grid;justify-items:end;line-height:1.25}
+[dir=rtl] .price{justify-items:start}
+.p-old{font-size:.68rem;font-weight:400;color:var(--steel);white-space:nowrap}
